@@ -1,4 +1,5 @@
 #include "../../include/Estados/EstadoJogar.hpp"
+#include "../../include/Fases/Floresta.hpp"
 
 namespace Quatro_Elementos{
 
@@ -21,7 +22,7 @@ namespace Quatro_Elementos{
                 if(pFase != NULL){
                     delete pFase;
                 }
-                //pFase = new Fases::Cidade_Medieval();
+                pFase = new Fases::Floresta();
             }
             else if (this->getID() == IDs::ID::inferno){
                 if(pFase != NULL){

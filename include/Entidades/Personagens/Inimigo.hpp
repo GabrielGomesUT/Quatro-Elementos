@@ -17,6 +17,7 @@ namespace Quatro_Elementos{
                 short moveAleatorio;
                 int nivel_maldade;
                 float tempo_acumulado;
+                int raioAtaque;
                 //void inicializa(std::ifstream& buffer);
             public:
                 Inimigo(const sf::Vector2f pos, const sf::Vector2f tam,IDs::ID ID);
@@ -24,8 +25,8 @@ namespace Quatro_Elementos{
                 //void salvarDataBuffer();
                 void setJogador(Jogador* pJog);
                 void persegueJogador(sf::Vector2f posJog,sf::Vector2f posInim); // codigo adaptado dos videos do monitor Giovane Limas Salvi
-                virtual void mover();
                 void moverAleatorio(); // codigo adaptado dos videos do monitor Giovane Limas Salvi
+                virtual void mover() = 0;
                 virtual void executar() = 0;
                 virtual void danificar(Jogador* pJog) = 0;
                 virtual void salvar() = 0; 

@@ -8,7 +8,7 @@ namespace Quatro_Elementos{
 
         Gerenciador_Grafico::Gerenciador_Grafico(){     //código adaptado dos alunos Marco Antônio Kochem Vendramin e Raphael Bassil Costa Geraldine do PETECO
             window = new sf::RenderWindow(sf::VideoMode(LARGURA_TELA,ALTURA_TELA),"Castelos_e_ruinas");
-            window->setFramerateLimit(144);
+            window->setFramerateLimit(60);
         }
 
         Gerenciador_Grafico::~Gerenciador_Grafico(){ 

@@ -7,7 +7,7 @@ namespace Quatro_Elementos{
 
         namespace Personagens{
             Inimigo::Inimigo(const sf::Vector2f pos, const sf::Vector2f tam,IDs::ID ID):
-            Personagem(pos,tam,ID),jogador(NULL),moveAleatorio(rand() % 2),nivel_maldade(0),tempo_acumulado(0.0){
+            Personagem(pos,tam,ID),jogador(NULL),moveAleatorio(rand() % 2),nivel_maldade(0),tempo_acumulado(0.0),raioAtaque(0){
                 podeAndar = true;
             }
 
@@ -39,25 +39,6 @@ namespace Quatro_Elementos{
                     andar(false);
                 else    // jogador a esquerda do inimigo
                     andar(true); 
-            }
-
-            void Inimigo::mover(){
-                if(jogador != NULL){
-
-                    sf::Vector2f posJogador = jogador->getSprite().getPosition();
-                    sf::Vector2f posInimigo = corpo.getPosition();
-                    
-                    if(fabs(posJogador.x - posInimigo.x) <= RAIO_PERSEGUICAO_X && fabs(posJogador.y - posInimigo.y) <= RAIO_PERSEGUICAO_Y)
-                        persegueJogador(posJogador,posInimigo);
-                    else
-                        moverAleatorio();
-
-                    if(podeAndar)
-                        atualizaPosicao();
-                    gravidade();
-                }
-                else
-                    cerr<<"Ponteiro para jogador nao inicializado"<<endl;
             }
 
             void Inimigo::moverAleatorio(){

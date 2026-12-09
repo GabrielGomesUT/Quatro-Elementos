@@ -46,18 +46,19 @@ namespace Quatro_Elementos{
         }        
         
         void Gerenciador_Estados::adicionarEstado(IDs::ID ID){
+            Estados::Estado* estado = NULL;
             if(ID == IDs::ID::floresta || ID == IDs::ID::inferno){
-                Estados::Estado* pEstado = fabricaEstadoJogar->criarEstado(ID);
+                estado = fabricaEstadoJogar->criarEstado(ID);
             }
             else if((ID == IDs::ID::menuPrincipal) || (ID == IDs::ID::menuPause) || (ID== IDs::ID::menuFim) || (ID== IDs::ID::menuColocacao) || (ID == IDs::ID::menuCarregarSave)){
-                Estados::Estado* pEstado = fabricaEstadoMenu->criarEstado(ID);
+                estado = fabricaEstadoMenu->criarEstado(ID);
             }
 
-            if(pEstado == NULL){
+            if(estado == NULL){
                 cerr<<"Error ao adicionar Estado"<<endl;
                 exit(1);
             }
-            pilhaEstados.push(pEstado);
+            pilhaEstados.push(estado);
         }
 
         void Gerenciador_Estados::removerEstado(){

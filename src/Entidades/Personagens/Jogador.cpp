@@ -28,7 +28,7 @@ namespace Quatro_Elementos{
             }
             
             Jogador::~Jogador(){
-
+                delete observadorJogador;
             }
 
             void Jogador::inicializa(){
@@ -40,7 +40,8 @@ namespace Quatro_Elementos{
                 podePular = false;
                 lentidao = false;
                 podeAndar =false;
-                pArma->setDano(DANO_JOGADOR);
+                if(pArma != NULL)
+                    pArma->setDano(DANO_JOGADOR);
             }
 
             /*void Jogador::inicializa(std::ifstream& buffer){
@@ -67,7 +68,7 @@ namespace Quatro_Elementos{
                     animacao.atualizar(paraEsquerda, "DEATH");
                 }
                 else if (atacando) {
-                    animacao.atualizar(paraEsquerda, "ATTACK");
+                    animacao.atualizar(paraEsquerda, "ATTACK1");
                 }
                 else if (!podePular && std::abs(this->vel.y) > 1.0f) {
                     if (this->vel.y < -50.0f) {

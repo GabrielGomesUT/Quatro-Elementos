@@ -1,5 +1,5 @@
-#include "../../include/Fabricas/FabricaPersonagens.hpp"
-#include "../../include/Entidades/Personagens/Inimigo.hpp"
+#include "../../include/Fabricas/FabricaPersonagem.hpp"
+#include "../../include/Entidades/Personagens/Cavaleiro.hpp"
 #include "../../include/Entidades/Personagens/Jogador.hpp"
 #include "../../include/Entidades/Itens/Arma.hpp"
 
@@ -27,12 +27,9 @@
                 pJog2 = new Entidades::Personagens::Jogador(pos,tam,ID);
                 novaEntidade = pJog2;
             }
-            else if (ID == IDs::ID::ArmaJogador){
-                Entidades::Itens::Arma* arma = new Entidades::Itens::Arma(ID,pJog1);
-                if(pJog1 != NULL){
-                    pJog1->setArma(arma);
-                }
-                novaEntidade = arma;
+            else if (ID == IDs::ID::cavaleiro){
+                Entidades::Personagens::Cavaleiro* cavaleiro = new Entidades::Personagens::Cavaleiro(pos,tam);
+                novaEntidade = cavaleiro;
             }
 
             if (novaEntidade != NULL) {

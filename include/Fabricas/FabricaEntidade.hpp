@@ -5,6 +5,9 @@ namespace Quatro_Elementos{
 
     namespace Entidades{
         class Piso;
+        namespace Itens{
+            class Arma;
+        }
     }
 
     namespace Fabricas{
@@ -16,7 +19,6 @@ namespace Quatro_Elementos{
         public:
             FabricaEntidade();
             virtual ~FabricaEntidade();
-            Entidades::Piso* criarPiso(sf::Vector2f pos, sf::Vector2f tam);
             virtual Entidades::Entidade* criarEntidade(const IDs::ID ID, sf::Vector2f pos, sf::Vector2f tam) = 0;
         };
     }

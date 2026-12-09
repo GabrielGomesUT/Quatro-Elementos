@@ -1,5 +1,6 @@
 #include "../../include/Fabricas/FabricaEntidade.hpp"
 #include "../../include/Entidades/Piso.hpp"
+#include "../../include/Entidades/Itens/Arma.hpp"
 
 namespace Quatro_Elementos{
 
@@ -12,11 +13,6 @@ namespace Quatro_Elementos{
 
         FabricaEntidade::~FabricaEntidade(){
 
-        }
-
-        Entidades::Piso* FabricaEntidade::criarPiso(sf::Vector2f pos, sf::Vector2f tam){
-            Entidades::Piso* pPiso = new Entidades::Piso(pos,tam);
-            return pPiso;
         }
     }
 }
