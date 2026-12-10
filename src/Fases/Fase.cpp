@@ -1,6 +1,7 @@
 #include "../../include/Fases/Fase.hpp"
 #include "../../include/Jogo.hpp"
 #include "../../include/Entidades/Piso.hpp"
+#include "../../include/Observadores/ObservadorFase.hpp"
 
 namespace Quatro_Elementos{
 
@@ -9,7 +10,8 @@ namespace Quatro_Elementos{
         Fase::Fase(IDs::ID ID):
         Ente(sf::Vector2f(0.0f,0.0f),sf::Vector2f(LARGURA_TELA,ALTURA_TELA),ID),lista_entes(),GC(),
         fabricaPersonagens(new Fabricas::FabricaPersonagem()),
-        fabricaObstaculos(new Fabricas::FabricaObstaculos()),pJogador(NULL),fundo()
+        fabricaObstaculos(new Fabricas::FabricaObstaculos()),
+        pJogador(NULL),fundo(),observadorFase(new Observadores::ObservadorFase(this))
         {
 
         }
@@ -22,6 +24,10 @@ namespace Quatro_Elementos{
             if(fabricaObstaculos != NULL){
                 delete fabricaObstaculos;
                 fabricaObstaculos = NULL;
+            }
+            if(observadorFase != NULL){
+                delete observadorFase;
+                observadorFase = NULL;
             }
         }
 
@@ -41,7 +47,8 @@ namespace Quatro_Elementos{
             lista_entes.incluirEntidades(pJogador->getArma());
         }
 
-        void Fase::desenharEntidades(){
+        void Fase::desenharFase(){
+            fundo.executar();
             lista_entes.desenhar();
         }
 
@@ -52,12 +59,11 @@ namespace Quatro_Elementos{
         }
 
         void Fase::executar(){
-            fundo.executar();
             sf::Vector2f tamMapa(LARGURA_JOGO, ALTURA_TELA);
             if (pJogador != NULL) {
                 pGG->atualizarCamera(pJogador->getPos(), pJogador->getTam(), tamMapa);
             }
-            desenharEntidades();
+            desenharFase();
             lista_entes.percorrer();
             GC.executar();
             lista_entes.verificarMortos();

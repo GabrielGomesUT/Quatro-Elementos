@@ -5,7 +5,7 @@ namespace Quatro_Elementos{
     namespace Parallax{
 
         Camada::Camada(const sf::Vector2f TamJanela, sf::Texture* Textura, const float Vel):
-        tamJanela(tamJanela),textura(Textura),vel(Vel),dimensao(0,0,0,0)
+        tamJanela(TamJanela),textura(Textura),vel(Vel),dimensao(0,0,0,0)
         {
             dimensao.width = -abs(textura->getSize().x);
             dimensao.height = textura->getSize().y;
@@ -46,7 +46,7 @@ namespace Quatro_Elementos{
                 const sf::Vector2f posFundoAux = fundoAux.getPosition();
 
                 fundo.move(ds.x * -vel,0.0f);
-                fundoAux.move(ds.x * vel,0.0f);
+                fundoAux.move(ds.x * -vel,0.0f);
 
                 if(ds.x > 0.0f){    //camera indo para a direita
                     if(posFundo.x + tamJanela.x < posEsquerda){

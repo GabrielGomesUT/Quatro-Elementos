@@ -70,7 +70,7 @@ namespace Quatro_Elementos{
         void MenuPause::executar(){
             pGG->resetarCamera();
             if(pFase != NULL)
-                pFase->desenharEntidades();
+                pFase->desenharFase();
             this->desenhar();
             this->desenharBotoes();
         }

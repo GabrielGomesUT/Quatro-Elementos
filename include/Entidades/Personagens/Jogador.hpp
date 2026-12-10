@@ -2,7 +2,7 @@
 #include "Personagem.hpp"
 
 #define VIDA_JOGADOR 15
-#define VELOCIDADE_JOGADOR_X 2.0f
+#define VELOCIDADE_JOGADOR_X 3.0f
 #define VELOCIDADE_PULO -9.8f
 #define DANO_JOGADOR 4
 

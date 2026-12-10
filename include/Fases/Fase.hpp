@@ -11,6 +11,10 @@
 
 namespace Quatro_Elementos{
 
+    namespace Observadores{
+        class ObservadorFase;
+    }
+
     namespace Fases{
 
         class Fase:public Ente{
@@ -21,6 +25,7 @@ namespace Quatro_Elementos{
             Fabricas::FabricaObstaculos* fabricaObstaculos;
             Entidades::Personagens::Jogador* pJogador;
             Parallax::Fundo fundo;
+            Observadores::ObservadorFase* observadorFase;
 
             void criarCenario();
             void criarJogador(sf::Vector2i pos);
@@ -32,7 +37,7 @@ namespace Quatro_Elementos{
         public:
             Fase(IDs::ID ID);
             virtual ~Fase();
-            void desenharEntidades();
+            void desenharFase();
             void conectaEntidadesGC();
             virtual void executar();
         };

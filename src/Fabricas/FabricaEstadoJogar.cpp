@@ -20,6 +20,9 @@ namespace Quatro_Elementos{
                 pEstadoJogar = new Estados::EstadoJogar(ID);
                 pEstado = pEstadoJogar;
             }
+            else{
+                pEstadoJogar = NULL;
+            }
             return pEstadoJogar;
         }
     }

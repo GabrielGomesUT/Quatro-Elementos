@@ -23,7 +23,7 @@ namespace Quatro_Elementos{
         }
 
         void Fundo::executar(){
-            /*sf::Vector2f posCamera = pGG->getCamera().getCenter();
+            sf::Vector2f posCamera = pGG->getCamera().getCenter();
             sf::Vector2f ds = posCamera - posAnteriorCamera;
             posAnteriorCamera = posCamera;
             if(ds.x != 0.0f){
@@ -31,7 +31,7 @@ namespace Quatro_Elementos{
                 for(int i = 0;i < camadas.size();i++){
                     camadas.at(i)->atualizar(ds, posCamera);
                 }
-            }*/
+            }
             desenharCamadas();
         }
 

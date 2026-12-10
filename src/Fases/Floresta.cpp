@@ -16,9 +16,9 @@ namespace Quatro_Elementos{
         }
 
         void Floresta::criarFundo(){
-            fundo.addCamada("../assets/Floresta/camada1.png", 0.2f);
-            fundo.addCamada("../assets/Floresta/camada2.png", 0.5f);
-            fundo.addCamada("../assets/Floresta/camada3.png", 1.0f);
+            fundo.addCamada("../assets/Floresta/camada1.png", 0.0f);
+            fundo.addCamada("../assets/Floresta/camada2.png", 0.2f);
+            fundo.addCamada("../assets/Floresta/camada3.png", 0.6f);
         }
 
         void Floresta::criarEntidades(){
@@ -98,7 +98,7 @@ namespace Quatro_Elementos{
         void Floresta::criarPlataformas(sf::Vector2i pos){
             Entidades::Entidade* pPlataforma = fabricaObstaculos->criarEntidade(IDs::ID::plataforma,
                 sf::Vector2f(pos.x * TAM_TILE,pos.y * TAM_TILE),
-                sf::Vector2f(2 * TAM_TILE,30.0f));
+                sf::Vector2f(TAM_TILE, 50.0f));
             lista_entes.incluirEntidades(pPlataforma);
         }
     }

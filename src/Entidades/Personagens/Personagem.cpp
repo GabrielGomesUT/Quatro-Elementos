@@ -35,7 +35,7 @@ namespace Quatro_Elementos {
             }*/
 
             void Personagem::atacar(const bool Atacando){
-                atacando = !atacando;
+                atacando = Atacando;
                 if(atacando){
                     tempoAtaque = 0.0f;
                 }

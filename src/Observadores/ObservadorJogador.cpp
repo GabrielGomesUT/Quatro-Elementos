@@ -36,8 +36,10 @@ namespace Quatro_Elementos {
                         break;
                     case (sf::Keyboard::Space):
                     {
-                        if(pJogador->getPodePular())
+                        if(pJogador->getPodePular()){
                             pJogador->atacar(true);
+                            pJogador->parar();
+                        }
                     }
                         break;
                 }

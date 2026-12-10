@@ -20,6 +20,9 @@ namespace Quatro_Elementos{
                 pEstadoMenu = new Estados::EstadoMenu(ID);
                 pEstado = pEstadoMenu;
             }
+            else{
+                pEstadoMenu = NULL;
+            }
             return pEstadoMenu;
         }
     }
