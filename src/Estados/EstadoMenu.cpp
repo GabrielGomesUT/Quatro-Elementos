@@ -31,10 +31,10 @@ namespace Quatro_Elementos {
                     EstadoJogar* estadoJogar = static_cast<EstadoJogar*>(estadoAtual);
                     pFase = estadoJogar->getFase();
                 }
-            }
-            else if(estadoAtual->getID() == IDs::ID::menuPause){
-                EstadoMenu* estadoMenu = static_cast<EstadoMenu*>(estadoAtual);
-                pFase = estadoMenu->getFase();
+                else if(estadoAtual->getID() == IDs::ID::menuPause){
+                    EstadoMenu* estadoMenu = static_cast<EstadoMenu*>(estadoAtual);
+                    pFase = estadoMenu->getFase();
+                }
             }
             if (this->getID() == IDs::ID::menuPrincipal) {
                 if (pMenu != NULL) {
@@ -58,7 +58,7 @@ namespace Quatro_Elementos {
                     pMenu = NULL;
                 }
                 pMenu = new Menus::MenuFim();
-                Menus::MenuFim* menuFim = dynamic_cast<Menus::MenuFim*>(pMenu);
+                //Menus::MenuFim* menuFim = dynamic_cast<Menus::MenuFim*>(pMenu);
                 //menuFim->setPontos(pGEstado->getJogador1(),pGEstado->getJogador2());
             }
 

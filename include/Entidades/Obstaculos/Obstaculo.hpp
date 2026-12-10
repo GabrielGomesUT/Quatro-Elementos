@@ -16,7 +16,7 @@ namespace Quatro_Elementos{
             class Obstaculo:public Entidade{
             protected:
                 bool danoso;
-                //void inicializa(std::ifstream& buffer);
+                sf::Texture *textura;
             public:
                 Obstaculo(const sf::Vector2f pos, const sf::Vector2f tam,IDs::ID ID);
                 ~Obstaculo();

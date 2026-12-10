@@ -7,7 +7,7 @@ namespace Quatro_Elementos{
 
         EstadoJogar::EstadoJogar(IDs::ID ID):
         Estado(ID),pFase(NULL){
-
+            criarFase();
         }
 
         EstadoJogar::~EstadoJogar(){

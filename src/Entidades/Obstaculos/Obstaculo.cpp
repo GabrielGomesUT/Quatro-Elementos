@@ -8,7 +8,10 @@ namespace Quatro_Elementos{
 
         namespace Obstaculos{
 
-            Obstaculo::Obstaculo(const sf::Vector2f pos, const sf::Vector2f tam,IDs::ID ID):Entidade(pos,tam,ID),danoso(false){
+            Obstaculo::Obstaculo(const sf::Vector2f pos, const sf::Vector2f tam,IDs::ID ID):
+            Entidade(pos,tam,ID),danoso(false),textura()
+            {
+
             }
 
             Obstaculo::~Obstaculo(){

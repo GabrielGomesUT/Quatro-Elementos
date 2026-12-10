@@ -28,6 +28,7 @@ namespace Quatro_Elementos{
             ArmaJogador,   //20
             ArmaInimigo,    //21
             jogador2,   //22
+            fundo,  //23
         };
     }
 }

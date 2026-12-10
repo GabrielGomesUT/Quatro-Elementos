@@ -48,6 +48,8 @@ namespace Quatro_Elementos{
                     Personagens::Inimigo* pInimigo = dynamic_cast<Personagens::Inimigo*>(pPers);
                     if (pInimigo != NULL && pInimigo->getAtivo()) {
                         pInimigo->tomarDano(dano);
+                        setAtivo(false);
+                        setPos(sf::Vector2f(-1000.0f, -1000.0f));
 
                         if (pInimigo->getAtivo() && pPersonagem != NULL) {
                             Personagens::Jogador* pJogador = dynamic_cast<Personagens::Jogador*>(pPersonagem);
@@ -63,6 +65,16 @@ namespace Quatro_Elementos{
                         pJogador->tomarDano(dano);
                     }
                 }
+            }
+
+            void Arma::ativar(const sf::Vector2f posAtaque) {
+                ativo = true;
+                setPos(posAtaque);
+            }
+
+            void Arma::desativar() {
+                ativo = false;
+                setPos(sf::Vector2f(-1000.0f, -1000.0f));
             }
 
             void Arma::executar() {

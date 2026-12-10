@@ -20,6 +20,8 @@ namespace Quatro_Elementos{
                 ~Arma();
                 void setPersonagem(Personagens::Personagem* pPers);
                 Personagens::Personagem* getPersonagem() const;
+                void ativar(const sf::Vector2f posAtaque);
+                void desativar();
                 void setDano(const float dano);
                 const float getDano() const;
                 void colidir(Personagens::Personagem* pPers);

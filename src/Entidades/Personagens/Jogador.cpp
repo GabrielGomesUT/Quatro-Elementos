@@ -42,25 +42,22 @@ namespace Quatro_Elementos{
                 podeAndar =false;
                 if(pArma != NULL)
                     pArma->setDano(DANO_JOGADOR);
+
             }
 
-            /*void Jogador::inicializa(std::ifstream& buffer){
-                Personagem::inicializa(buffer);
-                buffer >> pontos >> podePular >> vel_lentidao >> lentidao;
-            }*/
-
             void Jogador::inicializaAnimacao(){
-                animacao.addAnimacao("../../../assets/Jogador/ATTACK 1.png", "ATTACK 1", 8,  0.10f, sf::Vector2f(4.0f, 2.6f),sf::Vector2f(16.0f, 23.0f));
-                animacao.addAnimacao("../../../assets/Jogador/ATTACK 2.png", "ATTACK 2", 9,  0.10f, sf::Vector2f(4.0f, 2.6f),sf::Vector2f(16.0f, 23.0f));
-                animacao.addAnimacao("../../../assets/Jogador/ATTACK 3.png", "ATTACK 3", 10, 0.10f, sf::Vector2f(4.0f, 2.6f),sf::Vector2f(16.0f, 23.0f));
-                animacao.addAnimacao("../../../assets/Jogador/BLOCK.png",    "BLOCK",    6,  0.12f, sf::Vector2f(4.0f, 2.6f),sf::Vector2f(16.0f, 23.0f));
-                animacao.addAnimacao("../../../assets/Jogador/HURT.png",     "HURT",     7,  0.10f, sf::Vector2f(4.0f, 2.6f),sf::Vector2f(16.0f, 23.0f));
-                animacao.addAnimacao("../../../assets/Jogador/DEATH.png",    "DEATH",    15, 0.12f, sf::Vector2f(4.0f, 2.6f),sf::Vector2f(16.0f, 23.0f));
-                animacao.addAnimacao("../../../assets/Jogador/JUMP-START.png",      "JUMP-START",      3, 0.12f, sf::Vector2f(4.0f, 2.6f),sf::Vector2f(16.0f, 23.0f));
-                animacao.addAnimacao("../../../assets/Jogador/JUMP-TRANSITION.png", "JUMP-TRANSITION", 3, 0.12f, sf::Vector2f(4.0f, 2.6f),sf::Vector2f(16.0f, 23.0f));
-                animacao.addAnimacao("../../../assets/Jogador/JUMP-FALL.png",       "JUMP-FALL",       3, 0.12f, sf::Vector2f(4.0f, 2.6f),sf::Vector2f(16.0f, 23.0f));
-                animacao.addAnimacao("../../../assets/Jogador/RUN.png",  "RUN",  8, 0.10f, sf::Vector2f(4.0f, 2.6f),sf::Vector2f(16.0f, 23.0f));
-                animacao.addAnimacao("../../../assets/Jogador/IDLE.png", "IDLE", 14, 0.15f, sf::Vector2f(4.0f, 2.6f),sf::Vector2f(16.0f, 23.0f)); 
+                sf::Vector2f origem(getTam().x / 2.8f,getTam().y / 2.04f);
+                animacao.addAnimacao("../assets/Jogador/ATTACK 1.png", "ATTACK 1", 8,  0.08f, sf::Vector2f(4.0f, 2.6f),origem);
+                animacao.addAnimacao("../assets/Jogador/ATTACK 2.png", "ATTACK 2", 9,  0.10f, sf::Vector2f(4.0f, 2.6f),origem);
+                animacao.addAnimacao("../assets/Jogador/ATTACK 3.png", "ATTACK 3", 10, 0.10f, sf::Vector2f(4.0f, 2.6f),origem);
+                animacao.addAnimacao("../assets/Jogador/BLOCK.png",    "BLOCK",    6,  0.12f, sf::Vector2f(4.0f, 2.6f),origem);
+                animacao.addAnimacao("../assets/Jogador/HURT.png",     "HURT",     7,  0.10f, sf::Vector2f(4.0f, 2.6f),origem);
+                animacao.addAnimacao("../assets/Jogador/DEATH.png",    "DEATH",    15, 0.12f, sf::Vector2f(4.0f, 2.6f),origem);
+                animacao.addAnimacao("../assets/Jogador/JUMP-START.png",      "JUMP-START",      3, 0.12f, sf::Vector2f(4.0f, 2.6f),origem);
+                animacao.addAnimacao("../assets/Jogador/JUMP-TRANSITION.png", "JUMP-TRANSITION", 3, 0.12f, sf::Vector2f(4.0f, 2.6f),origem);
+                animacao.addAnimacao("../assets/Jogador/JUMP-FALL.png",       "JUMP-FALL",       3, 0.12f, sf::Vector2f(4.0f, 2.6f),origem);
+                animacao.addAnimacao("../assets/Jogador/RUN.png",  "RUN",  8, 0.10f, sf::Vector2f(4.0f, 2.6f),origem);
+                animacao.addAnimacao("../assets/Jogador/IDLE.png", "IDLE", 14, 0.15f, sf::Vector2f(4.0f, 2.6f),origem); 
             }
 
             void Jogador::atualizaAnimacao(){
@@ -68,7 +65,7 @@ namespace Quatro_Elementos{
                     animacao.atualizar(paraEsquerda, "DEATH");
                 }
                 else if (atacando) {
-                    animacao.atualizar(paraEsquerda, "ATTACK1");
+                    animacao.atualizar(paraEsquerda, "ATTACK 1");
                 }
                 else if (!podePular && std::abs(this->vel.y) > 1.0f) {
                     if (this->vel.y < -50.0f) {
@@ -85,6 +82,10 @@ namespace Quatro_Elementos{
                 else {
                     animacao.atualizar(paraEsquerda, "IDLE");
                 }
+            }
+
+            void Jogador::atualizaAtaque() {
+                
             }
 
             void Jogador::recuperaAtributos(){
@@ -107,27 +108,22 @@ namespace Quatro_Elementos{
                     else{
                         this->setPos(sf::Vector2f((this->getPos().x + invasaoX),this->getPos().y));
                     }
-                    pIn->danificar(this);
                 }
                 else{    //colisao vertical
                     if(this->getPos().y < pIn->getPos().y){  //piso
                         this->setPos(sf::Vector2f(this->getPos().x,(this->getPos().y - invasaoY)));
                         this->setPodePular(true);
                         this->setVelY(0.0f);
-                        this->pular();
-                        pIn->operator--();
-                        if(pIn->getID() == IDs::ID::cavaleiro)
-                            setPontos(3);
-                        else if(pIn->getID() == IDs::ID::zumbi)
-                            setPontos(5);
-                        else if(pIn->getID() == IDs::ID::dragao)
-                            setPontos(7);
                     }
                 }
             }
 
-            void Jogador::setPodePular(bool b){
-                podePular = b;
+            void Jogador::setPodePular(bool PodePular){
+                podePular = PodePular;
+            }
+
+            bool Jogador::getPodePular(){
+                return podePular;
             }
 
             void Jogador::desaceleracao(float f_lent){
@@ -173,6 +169,7 @@ namespace Quatro_Elementos{
                 mover();
                 atualizaBarraVida();
                 atualizaAnimacao();
+                atualizaAtaque();
             }
         }
     }

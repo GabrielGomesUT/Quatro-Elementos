@@ -7,18 +7,14 @@ namespace Quatro_Elementos{
 
         namespace Personagens{
             Inimigo::Inimigo(const sf::Vector2f pos, const sf::Vector2f tam,IDs::ID ID):
-            Personagem(pos,tam,ID),jogador(NULL),moveAleatorio(rand() % 2),nivel_maldade(0),tempo_acumulado(0.0),raioAtaque(0){
+            Personagem(pos,tam,ID),jogador(NULL),moveAleatorio(rand() % 2),nivel_maldade(0),tempo_acumulado(0.0)
+            {
                 podeAndar = true;
             }
 
             Inimigo::~Inimigo(){
                 jogador = NULL;
             }
-
-            /*void Inimigo::inicializa(std::ifstream& buffer){
-                Personagem::inicializa(buffer);
-                buffer >> moveAleatorio >> nivel_maldade >> tempo_acumulado;
-            }*/
 
             /*void Inimigo::salvarDataBuffer(){
                 Personagem::salvarDataBuffer();

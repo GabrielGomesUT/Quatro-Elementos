@@ -5,7 +5,7 @@ namespace Quatro_Elementos {
     namespace Animacoes {
 
         Imagem::Imagem(const char* caminhoTextura, unsigned int qtdImagem, const float tempoTroca, const sf::Vector2f escala, const sf::Vector2f origin, const bool horizontal):
-            pGrafico(pGrafico->getGerenciadorGrafico()), qtdImagem(qtdImagem), tempoTroca(tempoTroca),
+            pGrafico(Gerenciadores::Gerenciador_Grafico::getGerenciadorGrafico()), qtdImagem(qtdImagem), tempoTroca(tempoTroca),
             tempoTotal(0.0f), tamanho(0,0,0,0), imgAtual(0), textura(*(pGrafico->carregarTextura(caminhoTextura))),
             escala(escala), origin(origin), horizontal(horizontal)
         {

@@ -5,8 +5,8 @@ namespace Quatro_Elementos{
     namespace Entidades{
         namespace Obstaculos{
             Plataforma::Plataforma(const sf::Vector2f pos, const sf::Vector2f tam):Obstaculo(pos,tam,IDs::ID::plataforma),altura(pos.y){
-                sf::Texture* text = pGG->carregarTextura("../assets/piso.png");
-                corpo.setTexture(text);
+                textura = pGG->carregarTextura("../assets/piso.png");
+                corpo.setTexture(textura);
                 danoso = false;
                 coolDown = 1800;
             }

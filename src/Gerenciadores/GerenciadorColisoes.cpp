@@ -52,10 +52,10 @@ namespace Quatro_Elementos {
                 pAux = LE->operator[](i);
                 if(pAux->getID() == IDs::ID::jogador1 || pAux->getID() == IDs::ID::jogador2)
                     pListaJogadores->push_back(dynamic_cast<Entidades::Personagens::Jogador*>(pAux));
-                //else if((pAux->getID() == IDs::ID::cavaleiro) || (pAux->getID() == IDs::ID::zumbi) || (pAux->getID() == IDs::ID::dragao))
-                    //pListaInimigos->push_back(dynamic_cast<Entidades::Personagens::Inimigo*>(pAux));
-                //else if((pAux->getID() == IDs::ID::plataforma) || (pAux->getID() == IDs::ID::lama) || (pAux->getID() == IDs::ID::lancaChamas))
-                    //pListaObstaculos->push_back(dynamic_cast<Entidades::Obstaculos::Obstaculo*>(pAux));
+                else if((pAux->getID() == IDs::ID::cavaleiro) )
+                    pListaInimigos->push_back(dynamic_cast<Entidades::Personagens::Inimigo*>(pAux));
+                else if((pAux->getID() == IDs::ID::plataforma))
+                    pListaObstaculos->push_back(dynamic_cast<Entidades::Obstaculos::Obstaculo*>(pAux));
                 else if(pAux->getID() == IDs::ID::piso)
                     pListaPisos->push_back(dynamic_cast<Entidades::Piso*>(pAux));
                 else if(pAux->getID() == IDs::ID::ArmaInimigo || pAux->getID() == IDs::ID::ArmaJogador)

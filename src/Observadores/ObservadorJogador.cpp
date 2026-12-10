@@ -36,7 +36,8 @@ namespace Quatro_Elementos {
                         break;
                     case (sf::Keyboard::Space):
                     {
-                        pJogador->atacar();
+                        if(pJogador->getPodePular())
+                            pJogador->atacar(true);
                     }
                         break;
                 }
@@ -57,7 +58,9 @@ namespace Quatro_Elementos {
                     else
                         pJogador->parar();
                 }
-
+                else if(tecla == sf::Keyboard::Space){
+                    pJogador->atacar(false);
+                }
             }
         }
     }

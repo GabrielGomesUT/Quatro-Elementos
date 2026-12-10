@@ -19,6 +19,7 @@ namespace Quatro_Elementos{
         public:
             FabricaEntidade();
             virtual ~FabricaEntidade();
+            int getQuantidade() const;
             virtual Entidades::Entidade* criarEntidade(const IDs::ID ID, sf::Vector2f pos, sf::Vector2f tam) = 0;
         };
     }

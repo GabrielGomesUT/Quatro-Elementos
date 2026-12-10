@@ -1,6 +1,5 @@
 #include "../../include/Fases/Fase.hpp"
 #include "../../include/Jogo.hpp"
-#include "../../include/Entidades/Itens/Arma.hpp"
 #include "../../include/Entidades/Piso.hpp"
 
 namespace Quatro_Elementos{
@@ -10,7 +9,7 @@ namespace Quatro_Elementos{
         Fase::Fase(IDs::ID ID):
         Ente(sf::Vector2f(0.0f,0.0f),sf::Vector2f(LARGURA_TELA,ALTURA_TELA),ID),lista_entes(),GC(),
         fabricaPersonagens(new Fabricas::FabricaPersonagem()),
-        fabricaObstaculos(new Fabricas::FabricaObstaculos())
+        fabricaObstaculos(new Fabricas::FabricaObstaculos()),pJogador(NULL),fundo()
         {
 
         }
@@ -27,38 +26,37 @@ namespace Quatro_Elementos{
         }
 
         void Fase::criarCenario(){
-            criarInimigos();
-            criarObstaculos();
+            criarFundo();
+            criarEntidades();
         }
 
         void Fase::criarPiso(sf::Vector2i pos){
-             Entidades::Piso* pPiso = new Entidades::Piso(sf::Vector2f(pos.x * TAM_TILE, pos.y * TAM_TILE),sf::Vector2f(TAM_TILE, 2 * TAM_TILE));
+             Entidades::Piso* pPiso = new Entidades::Piso(sf::Vector2f(pos.x * TAM_TILE, pos.y * TAM_TILE),sf::Vector2f(TAM_TILE, TAM_TILE));
             lista_entes.incluirEntidades(static_cast<Entidades::Entidade*>(pPiso));
         }
         
         void Fase::criarJogador(sf::Vector2i pos){
-            Entidades::Entidade* pJogador = fabricaPersonagens->criarEntidade(IDs::ID::jogador1,
-                sf::Vector2f(pos.x * TAM_TILE,pos.y * TAM_TILE),
-                sf::Vector2f(50.0f,60.0f));
-            Entidades::Itens::Arma* pArma = new Entidades::Itens::Arma(IDs::ID::ArmaJogador);
-            if(pJogador != NULL){
-                static_cast<Entidades::Personagens::Personagem*>(pJogador)->setArma(static_cast<Entidades::Itens::Arma*>(pArma));
-            }
+            pJogador = static_cast<Entidades::Personagens::Jogador*>(fabricaPersonagens->criarEntidade(IDs::ID::jogador1,sf::Vector2f(pos.x * TAM_TILE,pos.y * TAM_TILE),sf::Vector2f(60.0f,70.0f)));
             lista_entes.incluirEntidades(pJogador);
-            lista_entes.incluirEntidades(pArma);
+            lista_entes.incluirEntidades(pJogador->getArma());
         }
 
         void Fase::desenharEntidades(){
-            desenhar();
             lista_entes.desenhar();
         }
 
 
         void Fase::conectaEntidadesGC(){
             GC.conectaEntidades(&lista_entes);
+            lista_entes.setJogEnt(pJogador);
         }
 
         void Fase::executar(){
+            fundo.executar();
+            sf::Vector2f tamMapa(LARGURA_JOGO, ALTURA_TELA);
+            if (pJogador != NULL) {
+                pGG->atualizarCamera(pJogador->getPos(), pJogador->getTam(), tamMapa);
+            }
             desenharEntidades();
             lista_entes.percorrer();
             GC.executar();

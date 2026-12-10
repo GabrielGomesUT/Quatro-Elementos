@@ -19,23 +19,18 @@ namespace Quatro_Elementos {
 
             class Cavaleiro : public Inimigo {
             private:
-                bool ferido;
-                float tempoFerido;
-                float tempoMorte;
-                int vidasAnteriores;
-                sf::Clock relogioEstado;
+                //bool ferido;
+                //float tempoFerido;
+                //float tempoMorte;
 
                 void inicializa();
                 void inicializaAnimacao();
                 void atualizaAnimacao();
                 void atualizarAtaque();
-                void atualizarEstadosTemporarios(const float dt);
 
             public:
                 Cavaleiro(const sf::Vector2f pos, const sf::Vector2f tam);
-                Cavaleiro();
                 ~Cavaleiro();
-
                 void mover();
                 void danificar(Jogador* pJog);
                 int getPontos();

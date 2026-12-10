@@ -17,8 +17,6 @@ namespace Quatro_Elementos{
                 short moveAleatorio;
                 int nivel_maldade;
                 float tempo_acumulado;
-                int raioAtaque;
-                //void inicializa(std::ifstream& buffer);
             public:
                 Inimigo(const sf::Vector2f pos, const sf::Vector2f tam,IDs::ID ID);
                 virtual ~Inimigo();

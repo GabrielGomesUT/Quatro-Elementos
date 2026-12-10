@@ -14,6 +14,7 @@ namespace Quatro_Elementos{
         class Piso:public Entidade{
         private:
             bool ajuda;
+            sf::Texture* textura;
         public:
             Piso(const sf::Vector2f pos, const sf::Vector2f tam);
             ~Piso();

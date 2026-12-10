@@ -100,7 +100,6 @@ namespace Quatro_Elementos{
         }
 
         void MenuCarregarSave::executar(){
-            Gerenciadores::Gerenciador_Grafico* pGG = pGG->getGerenciadorGrafico();
             pGG->resetarCamera();
             desenhar();
             desenharBotoes();

@@ -1,10 +1,12 @@
 #pragma once
-#include "../Ente.hpp"
 #include "../Listas/ListaEntidades.hpp"
 #include "../Gerenciadores/GerenciadorColisoes.hpp"
 #include "../Fabricas/FabricaPersonagem.hpp"
 #include "../Fabricas/FabricaObstaculos.hpp"
-#include "../Entidades/Personagens/Personagem.hpp"
+#include "../../include/Entidades/Itens/Arma.hpp"
+#include "../Entidades/Personagens/Jogador.hpp"
+#include "../Parallax/Fundo.hpp"
+
 #define TAM_TILE 60.0f
 
 namespace Quatro_Elementos{
@@ -17,11 +19,16 @@ namespace Quatro_Elementos{
             Gerenciadores::Gerenciador_Colisoes GC;
             Fabricas::FabricaPersonagem* fabricaPersonagens;
             Fabricas::FabricaObstaculos* fabricaObstaculos;
+            Entidades::Personagens::Jogador* pJogador;
+            Parallax::Fundo fundo;
+
+            void criarCenario();
             void criarJogador(sf::Vector2i pos);
             void criarPiso(sf::Vector2i pos);
-            void criarCenario();
-            virtual void criarInimigos() = 0;
-            virtual void criarObstaculos() = 0;
+            virtual void criarEntidades() = 0;
+            virtual void criarInimigos(char letra,const sf::Vector2i pos) = 0;
+            virtual void criarObstaculos(char letra,const sf::Vector2i pos) = 0;
+            virtual void criarFundo() = 0;
         public:
             Fase(IDs::ID ID);
             virtual ~Fase();

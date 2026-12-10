@@ -34,9 +34,9 @@ namespace Quatro_Elementos {
                 }
             }*/
 
-            void Personagem::atacar(){
-                if (!atacando) {
-                    atacando = true;
+            void Personagem::atacar(const bool Atacando){
+                atacando = !atacando;
+                if(atacando){
                     tempoAtaque = 0.0f;
                 }
             }
@@ -45,6 +45,7 @@ namespace Quatro_Elementos {
                 pArma = arma;
                 if (pArma != NULL) {
                     pArma->setPersonagem(this);
+                    pArma->setTam(sf::Vector2f(getTam().x * 0.9f, getTam().y));
                 }
             }
 

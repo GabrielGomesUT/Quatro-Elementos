@@ -14,5 +14,9 @@ namespace Quatro_Elementos{
         FabricaEntidade::~FabricaEntidade(){
 
         }
+
+        int FabricaEntidade::getQuantidade() const{
+            return quantidade;
+        }
     }
 }

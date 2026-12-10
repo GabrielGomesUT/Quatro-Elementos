@@ -2,9 +2,10 @@
 #include <vector>
 #include "../Botoes/Texto.hpp"
 #include <SFML/Graphics.hpp>
-#define LARGURA_JOGO 3000.0f
+
 #define LARGURA_TELA 1920.0f
 #define ALTURA_TELA 1080.0f
+#define LARGURA_JOGO 3000.0f
 
 namespace Quatro_Elementos{
 
@@ -20,9 +21,9 @@ namespace Quatro_Elementos{
             Gerenciador_Grafico(); // padrao de projeto Singleton
         public:
             ~Gerenciador_Grafico();
-             sf::RenderWindow* getWindow();
-            void atualizarCamera(const sf::Vector2f centro, const float limiteLargura = 0.0f);
-            void redimensionarCamera(const unsigned int larguraJanela, const unsigned int alturaJanela);
+            sf::RenderWindow* getWindow();
+            sf::View getCamera();
+            void atualizarCamera(const sf::Vector2f posJogador, const sf::Vector2f tamJogador, const sf::Vector2f tamMapa,float zoom = 2.0f);
             void resetarCamera();
             void desenharEnte(Ente* pE);
             void desenharTexto(Botoes::Texto* pText);
